@@ -429,14 +429,19 @@
     r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(w, h, false);
     cam.aspect = w / h; cam.updateProjectionMatrix();
   }
+  // El banner cambia de alto mientras cargan la letra y el texto: se vuelve a medir cada vez,
+  // para que el dibujo nunca quede estirado (se veía un logo plano y gigante al abrir).
   talla(); addEventListener('resize', talla);
+  if (window.ResizeObserver) new ResizeObserver(talla).observe(cv);
   var visible = true; new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(cv);
-  var t = quieto ? 3 : 0, antes = 0;
+  var t = 3, antes = 0;   // arranca ya armada: las barras no suben al abrir la página
   (function cuadro(ahora) {
     requestAnimationFrame(cuadro);
     var dt = Math.min(0.05, ((ahora || 0) - antes) / 1000); antes = ahora || 0;   // reloj real: igual de rápido en cualquier equipo
     if (!visible || document.hidden || !cv.clientWidth) return;
     if (!quieto) t += dt;
+    if (cv.width !== Math.round(cv.clientWidth * r.getPixelRatio()) || cv.height !== Math.round(cv.clientHeight * r.getPixelRatio())) talla();
     paso(t); r.render(esc, cam);
+    if (!cv.classList.contains('lista')) cv.classList.add('lista');   // aparece suave, ya con su tamaño
   })();
 })();

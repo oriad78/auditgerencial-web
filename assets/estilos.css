@@ -900,3 +900,7 @@ canvas.escena { display: none; }
 .pie, .seccion-oscura { background: #3D2D00; }
 .seccion-oscura .antetitulo { color: var(--ambar); }
 .pie .pie-titulo { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; color: var(--ambar); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; line-height: 1.2; margin: 0 0 16px; }
+
+/* La figura 3D aparece suave cuando ya tiene su tamaño (sin destello al abrir). */
+canvas.escena { opacity: 0; transition: opacity .5s ease; }
+canvas.escena.lista { opacity: 1; }
