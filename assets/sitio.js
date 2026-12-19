@@ -57,14 +57,18 @@
       while (sig && !(sig.tagName === 'H2') && !(sig.classList && sig.classList.contains('nota'))) {
         var otro = sig.nextSibling; panel.appendChild(sig); sig = otro;
       }
+      // Resalta las cifras del texto, también en párrafos que traen negrillas o enlaces.
       panel.querySelectorAll('li, p').forEach(function (el) {
-        if (el.children.length) return;
-        var txt = el.textContent, partes = txt.split(cifra);
-        if (partes.length < 2) return;
-        el.textContent = '';
-        partes.forEach(function (parte, k) {
-          if (k % 2) { var b = document.createElement('strong'); b.className = 'cifra'; b.textContent = parte; el.appendChild(b); }
-          else if (parte) el.appendChild(document.createTextNode(parte));
+        Array.prototype.slice.call(el.childNodes).forEach(function (nodo) {
+          if (nodo.nodeType !== 3) return;
+          var partes = nodo.textContent.split(cifra);
+          if (partes.length < 2) return;
+          var trozo = document.createDocumentFragment();
+          partes.forEach(function (parte, k) {
+            if (k % 2) { var b = document.createElement('strong'); b.className = 'cifra'; b.textContent = parte; trozo.appendChild(b); }
+            else if (parte) trozo.appendChild(document.createTextNode(parte));
+          });
+          el.replaceChild(trozo, nodo);
         });
       });
       var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab');
