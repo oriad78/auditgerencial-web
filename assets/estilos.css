@@ -908,3 +908,11 @@ canvas.escena.lista { opacity: 1; }
 /* El logo plano del banner se quita en todas las pantallas: en computador subía desde abajo y
    desaparecía al cargar la figura 3D, y en celular quedaba suelto debajo de los botones. */
 .banner::before, .banner.sin-3d::before { display: none; }
+
+/* Figuras 3D también en celular y tableta: van debajo del texto, a todo el ancho. */
+@media (max-width: 980px) {
+  .banner, .portada { display: flex; flex-direction: column; }
+  .banner > canvas.escena, .portada > canvas.escena { display: block; order: 9; position: static; width: 100%; height: 250px;
+    -webkit-mask-image: none; mask-image: none; touch-action: pan-y; }
+  .banner-controles { padding-bottom: 6px; }
+}
