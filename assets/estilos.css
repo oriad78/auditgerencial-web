@@ -904,3 +904,7 @@ canvas.escena { display: none; }
 /* La figura 3D aparece suave cuando ya tiene su tamaño (sin destello al abrir). */
 canvas.escena { opacity: 0; transition: opacity .5s ease; }
 canvas.escena.lista { opacity: 1; }
+
+/* El logo plano del banner se quita en todas las pantallas: en computador subía desde abajo y
+   desaparecía al cargar la figura 3D, y en celular quedaba suelto debajo de los botones. */
+.banner::before, .banner.sin-3d::before { display: none; }

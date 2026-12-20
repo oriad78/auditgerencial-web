@@ -7,9 +7,10 @@
    Se pausan fuera de pantalla y respetan «reducir movimiento». Sin WebGL queda el diseño plano. */
 (function () {
   var cv = document.querySelector('canvas.escena');
-  if (!cv || !window.THREE) return;
+  if (!cv) return;
+  if (!window.THREE) { cv.parentElement.classList.add('sin-3d'); return; }
   var T = THREE, r;
-  try { r = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { return; }
+  try { r = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { cv.parentElement.classList.add('sin-3d'); return; }
   var AMARILLO = 0xFFE600, AMBAR = 0xFFC000, CAFE = 0x7F6000, TINTA = 0x4A3700, GRIS = 0xC9CED4;
   var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var seccion = cv.parentElement; seccion.classList.add('con-3d');
