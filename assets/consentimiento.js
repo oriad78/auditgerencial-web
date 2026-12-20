@@ -29,7 +29,14 @@
   var CLAVE = 'auditgerencial_consentimiento';
   // Si cambian las categorías o la política, se sube la versión y se vuelve a
   // preguntar. Un consentimiento dado para otras condiciones no vale para estas.
-  var VERSION = 1;
+  // ── Analítica (Google Analytics 4) ──────────────────────────────────────
+  // Apagada mientras ANALITICA_ID esté vacío. Para encenderla basta poner el
+  // código «G-…» de la propiedad: el aviso pasa a preguntar, la versión sube
+  // (a todos se les vuelve a preguntar) y el guion de Google SOLO se carga a
+  // quien marque «Analíticas». Recuerde actualizar la política al encenderla.
+  var ANALITICA_ID = 'G-43QN23W71Q';
+  var CON_ANALITICA = /^G-[A-Z0-9]+$/.test(ANALITICA_ID);
+  var VERSION = CON_ANALITICA ? 2 : 1;
   // Ruta a la política relativa a la página (las publicaciones están en una subcarpeta).
   var POLITICA = (document.currentScript && document.currentScript.getAttribute('src').indexOf('../') === 0 ? '../' : '') + 'tratamiento-de-datos.html';
 
@@ -46,9 +53,12 @@
       id: 'analiticas',
       titulo: 'Analíticas',
       obligatoria: false,
-      texto: 'Servirían para saber qué páginas se visitan más y mejorar el sitio, ' +
-             'siempre de forma agregada.',
-      enUso: false
+      texto: CON_ANALITICA
+        ? 'Usamos Google Analytics para saber cuántas personas visitan el sitio, qué páginas leen ' +
+          'y de dónde llegan, siempre de forma agregada. Google guarda cookies («_ga») hasta por ' +
+          'dos años. Solo se activan si usted lo acepta.'
+        : 'Servirían para saber qué páginas se visitan más y mejorar el sitio, siempre de forma agregada.',
+      enUso: CON_ANALITICA
     },
     {
       id: 'marketing',
@@ -68,6 +78,31 @@
     } catch (e) { return null; }
   }
 
+  function cargarAnalitica() {
+    if (!CON_ANALITICA || window.__analiticaCargada) return;
+    window.__analiticaCargada = true;
+    window['ga-disable-' + ANALITICA_ID] = false;
+    var g = document.createElement('script');
+    g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + ANALITICA_ID;
+    document.head.appendChild(g);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', ANALITICA_ID);
+  }
+  function quitarAnalitica() {
+    if (!CON_ANALITICA) return;
+    window['ga-disable-' + ANALITICA_ID] = true;
+    document.cookie.split(';').forEach(function (c) {
+      var n = c.split('=')[0].trim();
+      if (n.indexOf('_ga') === 0) {
+        var dom = location.hostname.replace(/^www\./, '');
+        document.cookie = n + '=; Max-Age=0; path=/';
+        document.cookie = n + '=; Max-Age=0; path=/; domain=.' + dom;
+      }
+    });
+  }
+
   function guardar(elecciones, comoDecidio) {
     var d = {
       version: VERSION,
@@ -78,6 +113,7 @@
       marketing: !!elecciones.marketing
     };
     try { localStorage.setItem(CLAVE, JSON.stringify(d)); } catch (e) { /* modo privado */ }
+    if (d.analiticas) cargarAnalitica(); else quitarAnalitica();
     window.dispatchEvent(new CustomEvent('auditgerencial:consentimiento', { detail: d }));
     return d;
   }
@@ -105,18 +141,30 @@
       '<div class="vk-aviso-in">' +
         '<div class="vk-aviso-txt">' +
           '<b>Cookies y datos</b>' +
-          '<p>Hoy este sitio solo usa el almacenamiento necesario para funcionar; ' +
-          'no tenemos analítica ni publicidad. Puede revisar el detalle o ' +
-          'consultar nuestra <a href="' + POLITICA + '">Política de Tratamiento de Datos</a>.</p>' +
+          (CON_ANALITICA
+            ? '<p>Usamos las cookies necesarias para que el sitio funcione y, solo si usted lo acepta, ' +
+              'cookies de analítica para saber qué páginas se visitan. No usamos publicidad. ' +
+              'Más detalle en nuestra <a href="' + POLITICA + '">Política de Tratamiento de Datos</a>.</p>'
+            : '<p>Hoy este sitio solo usa el almacenamiento necesario para funcionar; ' +
+                        'no tenemos analítica ni publicidad. Puede revisar el detalle o ' +
+                        'consultar nuestra <a href="' + POLITICA + '">Política de Tratamiento de Datos</a>.</p>') +
         '</div>' +
         '<div class="vk-aviso-btns">' +
           '<button type="button" class="vk-btn vk-btn-ghost" data-vk="preferencias">Ver detalle</button>' +
-          '<button type="button" class="vk-btn vk-btn-solid" data-vk="entendido">Entendido</button>' +
+          (CON_ANALITICA
+            ? '<button type="button" class="vk-btn vk-btn-ghost" data-vk="entendido">Solo las necesarias</button>' +
+              '<button type="button" class="vk-btn vk-btn-solid" data-vk="aceptar">Aceptar analítica</button>'
+            : '<button type="button" class="vk-btn vk-btn-solid" data-vk="entendido">Entendido</button>') +
         '</div>' +
       '</div>';
     document.body.appendChild(caja);
     requestAnimationFrame(function () { caja.classList.add('vk-visible'); });
 
+    var aceptar = caja.querySelector('[data-vk="aceptar"]');
+    if (aceptar) aceptar.addEventListener('click', function () {
+      guardar({ analiticas: true, marketing: false }, 'aceptar-analitica');
+      cerrar(caja);
+    });
     caja.querySelector('[data-vk="entendido"]').addEventListener('click', function () {
       guardar({ analiticas: false, marketing: false }, 'solo-necesarias');
       cerrar(caja);
@@ -164,9 +212,13 @@
           '<button type="button" class="vk-x" data-vk="cerrar" aria-label="Cerrar">&times;</button>' +
         '</div>' +
         '<div class="vk-modal-cuerpo">' +
-          '<p class="vk-intro">Le contamos exactamente qué guardamos. <b>Hoy no usamos ' +
-          'cookies de analítica ni de publicidad</b>: las dejamos listadas para que, si ' +
-          'algún día las incorporamos, no se activen sin su permiso.</p>' +
+          (CON_ANALITICA
+            ? '<p class="vk-intro">Le contamos exactamente qué guardamos. Usamos analítica solo si ' +
+              'usted la acepta. <b>No usamos cookies de publicidad</b>: las dejamos listadas para que, si ' +
+              'algún día las incorporamos, no se activen sin su permiso.</p>'
+            : '<p class="vk-intro">Le contamos exactamente qué guardamos. <b>Hoy no usamos ' +
+                        'cookies de analítica ni de publicidad</b>: las dejamos listadas para que, si ' +
+                        'algún día las incorporamos, no se activen sin su permiso.</p>') +
           filas +
           '<p class="vk-pie">Puede cambiar esta decisión cuando quiera desde ' +
           '«Preferencias de cookies», al final de cualquier página. ' +
@@ -219,6 +271,7 @@
   // ── Arranque ──────────────────────────────────────────────────────────────
   function iniciar() {
     enlacePie();
+    if (window.auditgerencialConsent.permite('analiticas')) cargarAnalitica();
     if (!leer()) setTimeout(aviso, 900);   // deja ver la página antes de hablarle
   }
 
