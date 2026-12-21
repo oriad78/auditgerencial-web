@@ -983,3 +983,6 @@ canvas.escena.lista { opacity: 1; }
 .temas-barra [role="tab"]:hover { background: none; color: #4A3700; }
 .temas-barra [role="tab"][aria-selected="true"] { background: none; color: #4A3700; }
 .temas-barra [role="tab"][aria-selected="true"]::after { top: auto; bottom: -1px; height: 2px; background: #7F6000; }
+
+/* 21-dic: nota de derechos reservados al final de cada publicación */
+.articulo .derechos { font-size: .82rem; line-height: 1.5; color: var(--gris); margin-top: 18px; }
