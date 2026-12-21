@@ -974,3 +974,6 @@ canvas.escena.lista { opacity: 1; }
 .vk-aviso-txt b,.vk-modal-head h3{color:var(--tinta)}
 .vk-aviso-txt a,.vk-pie a{color:var(--tinta);text-decoration:underline;text-underline-offset:2px}
 .pie-legal .vk-pie-enlace{color:inherit}
+
+/* 21-dic: el texto de entrada de cada página, en negro (pedido del dueño) */
+.portada p, .heroe p.entrada, .diapo-texto p { color: #000000; }
