@@ -977,3 +977,9 @@ canvas.escena.lista { opacity: 1; }
 
 /* 21-dic: el texto de entrada de cada página, en negro (pedido del dueño) */
 .portada p, .heroe p.entrada, .diapo-texto p { color: #000000; }
+
+/* 21-dic: barra de temas sobria: sin fondo de color; el tema activo lleva un subrayado café fino */
+.temas-barra { border-top: 1px solid var(--linea); }
+.temas-barra [role="tab"]:hover { background: none; color: #4A3700; }
+.temas-barra [role="tab"][aria-selected="true"] { background: none; color: #4A3700; }
+.temas-barra [role="tab"][aria-selected="true"]::after { top: auto; bottom: -1px; height: 2px; background: #7F6000; }
