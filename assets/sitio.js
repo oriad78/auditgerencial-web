@@ -265,3 +265,15 @@
     aviso.classList.add('visible');
   });
 })();
+
+// ── Saludo de fin de año (23-dic-2026 a 6-ene-2027) ─────────────────────────
+// Carga saludo-fin-de-ano.js, que vive junto a este archivo. Fuera de esas
+// fechas ese archivo no hace nada; en enero se borran este bloque y el archivo.
+(function () {
+  var yo = document.currentScript && document.currentScript.src;
+  if (!yo) return;
+  var g = document.createElement('script');
+  g.src = yo.replace(/sitio\.js(\?.*)?$/, 'saludo-fin-de-ano.js?v=20261223a');
+  g.defer = true;
+  document.head.appendChild(g);
+})();
