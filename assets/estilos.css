@@ -986,3 +986,7 @@ canvas.escena.lista { opacity: 1; }
 
 /* 21-dic: nota de derechos reservados al final de cada publicación */
 .articulo .derechos { font-size: .82rem; line-height: 1.5; color: var(--gris); margin-top: 18px; }
+
+/* 23-dic: el filtro de Publicaciones oculta con el atributo hidden, pero «.tarjeta { display: flex }» lo
+   volvía a mostrar: la pestaña cambiaba de color y seguían saliendo todas. */
+.publicacion[hidden] { display: none; }
