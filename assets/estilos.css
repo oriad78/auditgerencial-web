@@ -990,3 +990,11 @@ canvas.escena.lista { opacity: 1; }
 /* 23-dic: el filtro de Publicaciones oculta con el atributo hidden, pero «.tarjeta { display: flex }» lo
    volvía a mostrar: la pestaña cambiaba de color y seguían saliendo todas. */
 .publicacion[hidden] { display: none; }
+
+/* Celular: sin esto, la barra de pestañas (que no parte línea) ensancha el artículo más que la pantalla */
+.articulo-grid > *, .articulo .temas, .articulo .tema { min-width: 0; }
+/* Acción con nota debajo (por ejemplo, un servicio con costo) */
+.acciones:has(> .accion-nota) { align-items: flex-start; }
+.accion-nota { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; max-width: 24em; }
+@media (max-width: 360px) { .cmp-fila summary { flex-wrap: wrap; } }
+.llamado .accion-nota small { font-size: .88rem; line-height: 1.4; color: var(--tinta); }
