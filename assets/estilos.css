@@ -815,8 +815,11 @@ section:has(> .contenedor > .llamado) { padding: 0; }
 .temas-completo .tema { border-top: 1px solid var(--linea); animation: none; }
 .temas-completo .temas-barra [role="tab"] { background: none; }
 @media (max-width: 760px) {
-  .temas-barra { flex-wrap: nowrap; overflow-x: auto; }
-  .temas-barra [role="tab"] { flex: none; min-width: 150px; }
+  /* En celular, los temas van en dos columnas para que cada nombre se lea completo */
+  .temas-barra { display: grid; grid-template-columns: 1fr 1fr; }
+  .temas-barra [role="tab"] { min-width: 0; padding: 12px 10px 14px; border-bottom: 1px solid var(--linea); overflow-wrap: break-word; }
+  .temas-barra [role="tab"]:nth-child(even) { border-right: 0; }
+  .temas-barra [role="tab"]:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) { .tema { animation: none; } }
 @media print { .temas-barra, .temas-pie { display: none; } }

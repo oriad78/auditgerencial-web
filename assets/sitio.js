@@ -94,7 +94,7 @@
       conteo.textContent = completo ? '' : 'Tema ' + (actual + 1) + ' de ' + paneles.length;
       var prox = (actual + 1) % paneles.length;
       siguiente.hidden = completo;
-      siguiente.textContent = (prox === 0 ? 'Volver a: ' : 'Siguiente: ') + titulos[prox].textContent + ' →';
+      siguiente.textContent = prox === 0 ? '← Volver a: ' + titulos[0].textContent : 'Siguiente: ' + titulos[prox].textContent + ' →';
       todo.textContent = completo ? 'Ver por temas' : 'Ver todo el texto';
       if (foco) botones[actual].focus();
     }
