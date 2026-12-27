@@ -260,9 +260,28 @@
       aviso.classList.add('visible');
       return;
     }
-    // PENDIENTE al montar el sitio: enviar estos datos al servidor (igual que el formulario de Vaeltis).
-    aviso.textContent = 'Gracias. Este formulario todavía no está conectado; por ahora escríbanos a admin@auditgerencial.com o por WhatsApp.';
+    // Abre WhatsApp con el mensaje escrito; la persona lo envía allí. La página no guarda ni envía estos datos.
+    // PENDIENTE: más adelante, enviarlos al servidor (igual que el formulario de Vaeltis).
+    var sel = form.servicio, lineas = ['Hola, les escribo desde la página de Auditgerencial.', ''];
+    [['Nombre', form.nombre.value], ['Empresa', form.empresa.value], ['Correo', form.correo.value], ['Teléfono', form.telefono.value],
+      ['Servicio de interés', sel.value ? sel.options[sel.selectedIndex].text : ''], ['Mensaje', form.mensaje.value]].forEach(function (d) {
+      if (d[1].trim()) lineas.push(d[0] + ': ' + d[1].trim());
+    });
+    lineas.push('Autorización de datos: sí, según la política publicada en la página');
+    var url = 'https://wa.me/573218441640?text=' + encodeURIComponent(lineas.join('\n'));
+    // Se abre en el mismo toque, para que el celular no bloquee la ventana; si la bloquea, sigue en esta misma pestaña.
+    function abrir() {
+      var v = window.open(url, '_blank');
+      if (v) { try { v.opener = null; } catch (err) { /* sin acceso a la otra ventana */ } } else window.location.href = url;
+    }
+    // Es un botón y no un enlace para que la analítica no registre la dirección, que lleva los datos.
+    var otra = document.createElement('button');
+    otra.type = 'button'; otra.className = 'temas-todo'; otra.textContent = 'Abrir WhatsApp otra vez';
+    otra.addEventListener('click', abrir);
+    aviso.textContent = 'Se abre WhatsApp con su mensaje ya escrito. Toque enviar allí para que nos llegue. ';
+    aviso.appendChild(otra);
     aviso.classList.add('visible');
+    abrir();
   });
 })();
 
