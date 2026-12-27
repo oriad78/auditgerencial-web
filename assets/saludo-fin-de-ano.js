@@ -70,7 +70,7 @@
       'opacity:0;transform:translateY(-10px);transition:opacity .35s ease,transform .35s ease;' +
       'font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}' +
     '.sfa.sfa-visible{opacity:1;transform:translateY(0)}' +
-    '.sfa svg.sfa-estrella{width:26px;height:26px;flex:none;margin-top:2px;fill:#DC6900}' +
+    '.sfa svg.sfa-estrella{width:26px;height:26px;flex:none;margin-top:2px;fill:#FFC000}' +
     '.sfa-titulo{font-family:"Charis SIL","Bitstream Charter",Georgia,serif;font-size:19px;font-weight:700;line-height:1.25;' +
       'color:#4A3700;margin:0 0 5px;letter-spacing:0}' +
     '.sfa-texto{font-size:13.5px;margin:0;color:#454D57}' +
@@ -78,7 +78,7 @@
     '.sfa-x{position:absolute;top:6px;right:8px;width:34px;height:34px;background:none;border:0;' +
       'font-size:24px;line-height:1;cursor:pointer;color:#7F6000;border-radius:6px;font-family:inherit}' +
     '.sfa-x:hover,.sfa-x:focus-visible{color:#4A3700}' +
-    '.sfa-x:focus-visible{outline:2px solid #DC6900;outline-offset:1px}' +
+    '.sfa-x:focus-visible{outline:2px solid #7F6000;outline-offset:1px}' +
     '@media (max-width:640px){.sfa{left:12px;right:12px;width:auto;max-width:none}}' +
     '@media (prefers-reduced-motion:reduce){.sfa{transition:none;transform:none}}' +
     '@media print{.sfa{display:none}}';
@@ -98,7 +98,7 @@
     caja.innerHTML =
       '<svg class="sfa-estrella" viewBox="0 0 24 24" aria-hidden="true">' +
         '<path d="M12 1.5l2.3 7.2 7.2 2.3-7.2 2.3L12 20.5l-2.3-7.2L2.5 11l7.2-2.3z"/>' +
-        '<path d="M19.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" opacity=".7"/>' +
+        '<path d="M19.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>' +
       '</svg>' +
       '<div>' +
         '<p class="sfa-titulo"></p>' +

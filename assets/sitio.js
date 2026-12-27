@@ -292,7 +292,7 @@
   var yo = document.currentScript && document.currentScript.src;
   if (!yo) return;
   var g = document.createElement('script');
-  g.src = yo.replace(/sitio\.js(\?.*)?$/, 'saludo-fin-de-ano.js?v=20261223a');
+  g.src = yo.replace(/sitio\.js(\?.*)?$/, 'saludo-fin-de-ano.js?v=20261227a');
   g.defer = true;
   document.head.appendChild(g);
 })();
